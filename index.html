@@ -3,190 +3,627 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jasmeet Singh DANG - Portfolio</title>
+    <title>Jasmeet Singh Dang - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary-color: #2c3e50;
-            --secondary-color: #3498db;
-            --text-color: #333;
-            --bg-color: #f8f9fa;
+            --primary: #1e3a8a; /* Deep Blue */
+            --secondary: #3b82f6; /* Lighter Blue */
+            --bg-color: #f8fafc;
+            --section-bg: #ffffff;
+            --text-main: #334155;
+            --text-light: #64748b;
+            --transition: all 0.3s ease;
         }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: var(--text-color);
-            background-color: var(--bg-color);
+
+        * {
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
         }
-        header {
-            background-color: var(--primary-color);
-            color: #fff;
-            text-align: center;
-            padding: 4rem 2rem;
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
         }
-        header h1 {
-            margin: 0;
-            font-size: 2.5rem;
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        header p {
-            font-size: 1.2rem;
-            margin-top: 1rem;
-            font-weight: 300;
-        }
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-        section {
-            background: #fff;
-            margin-bottom: 2rem;
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-        }
-        h2 {
-            color: var(--primary-color);
-            border-bottom: 2px solid var(--secondary-color);
-            padding-bottom: 0.5rem;
-            margin-top: 0;
-        }
-        .job, .education {
-            margin-bottom: 1.5rem;
-        }
-        .job h3, .education h3 {
-            margin-bottom: 0.2rem;
-            color: var(--secondary-color);
-        }
-        .meta {
-            font-style: italic;
-            color: #666;
-            margin-bottom: 1rem;
-        }
-        ul {
-            padding-left: 20px;
-        }
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-        }
-        .contact-info {
-            text-align: center;
-        }
-        a {
-            color: var(--secondary-color);
+
+        nav .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
             text-decoration: none;
         }
-        a:hover {
-            text-decoration: underline;
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        /* Sections General */
+        section {
+            padding: 100px 5%;
+        }
+
+        h2.section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        h2.section-title::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .hero-content h3 {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .hero-content p.tagline {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-pills {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .pill {
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-main);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .pill:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+            color: var(--secondary);
+        }
+
+        /* Professional Summary */
+        #summary .summary-card {
+            background: var(--section-bg);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: justify;
+            font-size: 1.1rem;
+            border-left: 5px solid var(--secondary);
+        }
+
+        /* Work Experience */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: var(--secondary);
+            top: 0;
+            bottom: 0;
+            left: 20px;
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-left: 60px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--section-bg);
+            border: 4px solid var(--secondary);
+            border-radius: 50%;
+            left: 12px;
+            top: 5px;
+        }
+
+        .timeline-content {
+            background: var(--section-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .timeline-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content h4 {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .timeline-content ul {
+            padding-left: 1.5rem;
+            color: var(--text-main);
+        }
+
+        .timeline-content ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Cards Layout (Education & Projects) */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--section-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--secondary);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .card h4 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Skills */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .skill-box {
+            background: var(--section-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .skill-box i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .skill-box h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: var(--bg-color);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-main);
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Contact */
+        #contact {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+        }
+
+        #contact .section-title {
+            color: white;
+        }
+
+        #contact .section-title::after {
+            background: white;
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 5px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .contact-form button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .contact-form button:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .footer-info p {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none; /* Can implement hamburger menu for full mobile support */
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .timeline::before {
+                left: 10px;
+            }
+            .timeline-item {
+                padding-left: 40px;
+            }
+            .timeline-item::before {
+                left: 2px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        [cite_start]<h1>Jasmeet Singh DANG [cite: 2]</h1>
-        [cite_start]<p>Master student in Global Supply Chain Management at KEDGE BS[cite: 5].</p>
-        [cite_start]<p>Seeking an internship in Supply Chain, Logistics, or Procurement starting March/April 2026[cite: 5].</p>
-    </header>
+    <nav>
+        <a href="#hero" class="logo">JD.</a>
+        <ul>
+            <li><a href="#summary">Summary</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
 
-    <div class="container">
-        
-        <section id="about">
-            <h2>Professional Profile</h2>
-            [cite_start]<p>I am a 29-year-old [cite: 4] professional with 6 years of experience at ATFC - Aditya Techno Fab Pvt. [cite_start]Ltd[cite: 7]. [cite_start]Currently based in Bordeaux, France [cite: 4][cite_start], I am passionate about optimizing processes, reducing environmental impact, and leading cross-functional teams to achieve peak production efficiency[cite: 11, 15].</p>
-        </section>
+    <section id="hero">
+        <div class="hero-content reveal">
+            [cite_start]<h1>Jasmeet Singh Dang [cite: 2]</h1>
+            [cite_start]<h3>Master Student in Global Supply Chain Management [cite: 5]</h3>
+            [cite_start]<p class="tagline">Seeking an internship in Supply Chain / Logistics / Procurement starting March/April 2026 [cite: 5]</p>
+            <div class="contact-pills">
+                [cite_start]<a href="mailto:Jasmeet775@gmail.com" class="pill"><i class="fas fa-envelope"></i> Jasmeet775@gmail.com [cite: 3]</a>
+                [cite_start]<span class="pill"><i class="fas fa-phone"></i> +33 780876419 [cite: 1]</span>
+                [cite_start]<span class="pill"><i class="fas fa-map-marker-alt"></i> Bordeaux, France (33000) [cite: 4]</span>
+                [cite_start]<a href="#" class="pill"><i class="fab fa-linkedin"></i> LinkedIn: Jasmeet Singh DANG [cite: 5]</a>
+            </div>
+        </div>
+    </section>
 
-        <section id="experience">
-            [cite_start]<h2>Work Experience [cite: 6]</h2>
+    <section id="summary">
+        <h2 class="section-title reveal">Professional Summary</h2>
+        <div class="summary-card reveal">
+            [cite_start]<p>Dedicated Engineering and Supply Chain professional at 29 years old [cite: 4][cite_start], bringing over 6 years of expertise driving operational excellence[cite: 7]. [cite_start]Proven track record in orchestrating Green Supply Chain initiatives [cite: 11] [cite_start]and implementing Demand-Driven MRP systems to dramatically reduce inventory costs[cite: 13, 24]. [cite_start]Adept at applying Lean Six Sigma methodologies to minimize material waste and improve yield[cite: 14]. [cite_start]Demonstrated leadership capabilities through mentoring cross-functional teams of up to 47 members to maintain peak production efficiency[cite: 15]. [cite_start]Currently expanding global perspectives through an MSc in Global Supply Chain Management[cite: 28].</p>
+        </div>
+    </section>
+
+    <section id="experience">
+        [cite_start]<h2 class="section-title reveal">Work Experience [cite: 6]</h2>
+        <div class="timeline">
             
-            <div class="job">
-                [cite_start]<h3>Supply Chain Operations Engineer [cite: 8]</h3>
-                <div class="meta">ATFC - Aditya Techno Fab Pvt. Ltd. | [cite_start]Pithampur, India [cite: 7, 9] | [cite_start]Oct 2024 - Aug 2025 [cite: 10]</div>
-                <ul>
-                    [cite_start]<li>Engineered a Green Supply Chain initiative, achieving a 37% reduction in Carbon Emissions[cite: 11].</li>
-                    [cite_start]<li>Optimized Inbound Logistics Network using route optimization algorithms, cutting annual freight costs by 12%[cite: 12].</li>
-                    [cite_start]<li>Implemented a demand-driven MRP system to align production schedules with current sales forecasts, reducing inventory holding costs[cite: 13].</li>
-                    [cite_start]<li>Led and mentored a cross-functional team of 47 to maintain peak production efficiency[cite: 15].</li>
-                </ul>
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    [cite_start]<h3>Supply Chain Operations Engineer [cite: 8]</h3>
+                    <h4>ATFC - Aditya Techno Fab Pvt. Ltd. | [cite_start]Pithampur, India [cite: 7, 9] | [cite_start]Oct 2024 - Aug 2025 [cite: 10]</h4>
+                    <ul>
+                        [cite_start]<li>Engineered a Green Supply Chain initiative, utilizing capacity analysis models to transition manufacturing technology, achieving a 37% reduction in Carbon Emissions. [cite: 11]</li>
+                        [cite_start]<li>Optimized Inbound Logistics Network by consolidating supplier shipments and using route optimization algorithms, cutting annual freight costs by 12%. [cite: 12]</li>
+                        [cite_start]<li>Reduction of inventory holding costs through the implementation of a demand-driven MRP system to align production schedules with current sales forcasts. [cite: 13]</li>
+                        [cite_start]<li>Deployed Lean Six Sigma methodologies to identify root causes of material waste, improving yield by 1.6% through statistical process control. [cite: 14]</li>
+                        [cite_start]<li>Led and mentored a cross-functional team of 47, overseeing end-to-end project planning and resource allocation to maintain peak production efficiency. [cite: 15]</li>
+                    </ul>
+                </div>
             </div>
 
-            <div class="job">
-                [cite_start]<h3>Design and Product Development Engineer [cite: 16]</h3>
-                <div class="meta">ATFC - Aditya Techno Fab Pvt. Ltd. | [cite_start]Aug 2021 - Oct 2024 [cite: 21]</div>
-                <ul>
-                    [cite_start]<li>Redesigned specifications to cut scrap by 11% and improve product aesthetics[cite: 17].</li>
-                    [cite_start]<li>Reduced material waste by 9% by optimizing the nesting process[cite: 19].</li>
-                    [cite_start]<li>Developed flap doors and side walls for Indian Railways and Jindal Rail wagons[cite: 20].</li>
-                </ul>
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    [cite_start]<h3>Design and Product Development Engineer [cite: 16]</h3>
+                    <h4>ATFC - Aditya Techno Fab Pvt. Ltd. | [cite_start]Aug 2021 - Oct 2024 [cite: 7, 21]</h4>
+                    <ul>
+                        [cite_start]<li>Redesigned specifications and dimensions to cut scrap by 11% and improve product aesthetics. [cite: 17]</li>
+                        [cite_start]<li>Designed and developed a water table for plasma cutting machines to control harmful gas emissions. [cite: 18]</li>
+                        [cite_start]<li>Reduced material waste by 9% by optimizing the nesting process. [cite: 19]</li>
+                        [cite_start]<li>Developed flap doors and side walls (1 lakh) for Indian Railways and Jindal Rail wagons (Indian Railways Vendor). [cite: 20]</li>
+                    </ul>
+                </div>
             </div>
 
-            <div class="job">
-                [cite_start]<h3>Production Supervisor [cite: 22]</h3>
-                <div class="meta">ATFC - Aditya Techno Fab Pvt. Ltd. | [cite_start]May 2019 - July 2021 [cite: 23]</div>
-                <ul>
-                    [cite_start]<li>Implemented Demand-Driven MRP (DDMRP) strategies within SAP to minimize safety stock[cite: 24].</li>
-                    [cite_start]<li>Eliminated unnecessary processes to reduce production time by 3 hours 11 minutes[cite: 25].</li>
-                </ul>
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    [cite_start]<h3>Production Supervisor [cite: 22]</h3>
+                    <h4>ATFC - Aditya Techno Fab Pvt. Ltd. | [cite_start]May 2019 - July 2021 [cite: 7, 23]</h4>
+                    <ul>
+                        [cite_start]<li>Implemented Demand-Driven MRP (DDMRP) strategies within SAP, aligning production schedules with real-time sales forecasts to minimize safety stock. [cite: 24]</li>
+                        [cite_start]<li>Eliminated unnecessary processes to reduce production time by 3 hours 11 minutes. [cite: 25]</li>
+                    </ul>
+                </div>
             </div>
-        </section>
 
-        <section id="education">
-            [cite_start]<h2>Education [cite: 26]</h2>
+        </div>
+    </section>
+
+    <section id="education">
+        [cite_start]<h2 class="section-title reveal">Education [cite: 26]</h2>
+        <div class="grid-container">
             
-            <div class="education">
+            <div class="card reveal">
+                <i class="fas fa-graduation-cap" style="font-size: 2rem; color: var(--secondary); margin-bottom: 1rem;"></i>
                 [cite_start]<h3>Master of Science - ISLI Global Supply Chain Management [cite: 28]</h3>
-                <div class="meta">KEDGE BUSINESS SCHOOL | Talence, France | [cite_start]2025 - 2027 [cite: 27, 29]</div>
-                [cite_start]<p>Courses: Global Supply Chain, Network Design & Optimization, Lean Management, Sustainable Supply Chain, Financial Impact of SCM[cite: 30].</p>
+                <h4>KEDGE BUSINESS SCHOOL | Talence, France | [cite_start]2025-2027 [cite: 27, 29]</h4>
+                [cite_start]<p><strong>Reference Courses:</strong> Global Supply Chain, Network Design & Optimization, Production & Distribution, Lean Management, Risk Management, Financial Impact of SCM, Sustainable Supply Chain, Intercultural & Change Management. [cite: 30]</p>
             </div>
 
-            <div class="education">
+            <div class="card reveal">
+                <i class="fas fa-university" style="font-size: 2rem; color: var(--secondary); margin-bottom: 1rem;"></i>
                 [cite_start]<h3>Bachelor Mechanical Engineering [cite: 32]</h3>
-                <div class="meta">RAJIV GANDHI PROUDYOGIKI VISHWAVIDYALAYA | Bhopal, MP, India | [cite_start]2015 - 2019 [cite: 31, 33]</div>
-                [cite_start]<p>Key Project: BAJA SAE India (All-Terrain Vehicle Design & Fabrication) - Role: Vice Captain & Head of Brakes /CAE Department[cite: 35, 36]. [cite_start]Directed a 25+ member team[cite: 38].</p>
+                <h4>RAJIV GANDHI PROUDYOGIKI VISHWAVIDYALAYA | Bhopal, MP, India | [cite_start]2015-2019 [cite: 31, 33]</h4>
+                [cite_start]<p><strong>Reference Courses:</strong> Manufacturing Processes/ Technology, Computer Integrated Manufacturing / CAD, Thermodynamics & Fluid Mechanics, Automobile Engineering, Industrial Engineering & Ergonomics, Operations Research, Production Planning & Control, Total Quality Management (TQM) & SQC, Supply Chain Management. [cite: 34]</p>
             </div>
-        </section>
 
-        <section id="skills">
-            [cite_start]<h2>Additional Information & Skills [cite: 40]</h2>
-            <div class="skills-grid">
-                <div>
-                    [cite_start]<h3>Languages [cite: 41]</h3>
-                    <ul>
-                        [cite_start]<li>English (Fluent) [cite: 41]</li>
-                        [cite_start]<li>French (B1) [cite: 41]</li>
-                        [cite_start]<li>Hindi (Native) [cite: 41]</li>
-                        [cite_start]<li>Punjabi (Native) [cite: 41]</li>
-                    </ul>
-                </div>
-                <div>
-                    [cite_start]<h3>Software [cite: 42]</h3>
-                    <ul>
-                        [cite_start]<li>Advanced Excel, SQL, Python [cite: 42]</li>
-                        [cite_start]<li>AutoCAD, Creo, Hypermesh [cite: 42]</li>
-                        [cite_start]<li>Learning: Power BI and Tableau [cite: 42]</li>
-                    </ul>
-                </div>
-                <div>
-                    [cite_start]<h3>Methodologies & Soft Skills [cite: 43, 44]</h3>
-                    <ul>
-                        [cite_start]<li>Lean Manufacturing, Six Sigma, 5S [cite: 43]</li>
-                        [cite_start]<li>Analytical Thinking, Problem-Solving [cite: 44]</li>
-                        [cite_start]<li>Process Optimization, Innovation [cite: 44]</li>
-                    </ul>
+        </div>
+    </section>
+
+    <section id="skills" style="background-color: var(--section-bg);">
+        [cite_start]<h2 class="section-title reveal">Skills & Expertise [cite: 40]</h2>
+        <div class="skills-container">
+            
+            <div class="skill-box reveal">
+                <i class="fas fa-laptop-code"></i>
+                <h3>Technical Skills</h3>
+                <div class="skill-tags">
+                    [cite_start]<span class="tag">Advanced Excel [cite: 42]</span>
+                    [cite_start]<span class="tag">SQL [cite: 42]</span>
+                    [cite_start]<span class="tag">Python [cite: 42]</span>
+                    [cite_start]<span class="tag">AutoCAD [cite: 42]</span>
+                    [cite_start]<span class="tag">Creo [cite: 42]</span>
+                    [cite_start]<span class="tag">Hypermesh [cite: 42]</span>
+                    [cite_start]<span class="tag">Power BI (Learning) [cite: 42]</span>
+                    [cite_start]<span class="tag">Tableau (Learning) [cite: 42]</span>
                 </div>
             </div>
-        </section>
 
-        <section id="contact" class="contact-info">
-            <h2>Get In Touch</h2>
-            [cite_start]<p>Email: <a href="mailto:Jasmeet775@gmail.com">Jasmeet775@gmail.com [cite: 3]</a></p>
-            [cite_start]<p>Phone: +33 780876419 [cite: 1]</p>
-            [cite_start]<p><a href="https://linkedin.com/in/jasmeet-singh-dang" target="_blank">LinkedIn: Jasmeet Singh DANG [cite: 5]</a></p>
-        </section>
+            <div class="skill-box reveal">
+                <i class="fas fa-cogs"></i>
+                <h3>Methodologies</h3>
+                <div class="skill-tags">
+                    [cite_start]<span class="tag">Lean Manufacturing [cite: 43]</span>
+                    [cite_start]<span class="tag">Six Sigma [cite: 43]</span>
+                    [cite_start]<span class="tag">5S [cite: 43]</span>
+                    [cite_start]<span class="tag">Kaizen [cite: 43]</span>
+                    [cite_start]<span class="tag">BOM [cite: 43]</span>
+                    [cite_start]<span class="tag">Mechanical Design [cite: 43]</span>
+                </div>
+            </div>
 
-    </div>
+            <div class="skill-box reveal">
+                <i class="fas fa-users"></i>
+                <h3>Soft Skills & Languages</h3>
+                <div class="skill-tags">
+                    [cite_start]<span class="tag">Analytical Thinking [cite: 44]</span>
+                    [cite_start]<span class="tag">Problem-Solving [cite: 44]</span>
+                    [cite_start]<span class="tag">Process Optimization [cite: 44]</span>
+                    [cite_start]<span class="tag">Project Management [cite: 44]</span>
+                    [cite_start]<span class="tag">English (Fluent) [cite: 41]</span>
+                    [cite_start]<span class="tag">French (B1) [cite: 41]</span>
+                    [cite_start]<span class="tag">Hindi (Native) [cite: 41]</span>
+                    [cite_start]<span class="tag">Punjabi (Native) [cite: 41]</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title reveal">Key Projects</h2>
+        <div class="grid-container">
+            
+            <div class="card reveal">
+                [cite_start]<h3>BAJA SAE India (All-Terrain Vehicle) [cite: 35]</h3>
+                <h4>Role: Vice Captain & Head of Brakes/CAE | NATRAX, Pithampur | [cite_start]2018-2019 [cite: 36, 37]</h4>
+                <ul>
+                    [cite_start]<li>Directed a cross-functional and cross-departmental team of 25+ members, managing project timelines, design reviews, fabrication schedules, resource allocation, and budget adherence. [cite: 38]</li>
+                    [cite_start]<li>Executed Static and Dynamic Analysis on braking systems to ensure structural integrity and safety compliance utilizing Hypermesh and Creo. [cite: 39]</li>
+                </ul>
+            </div>
+
+            <div class="card reveal">
+                [cite_start]<h3>Green Supply Chain & Logistics Optimization [cite: 11, 12]</h3>
+                <h4>ATFC - Aditya Techno Fab Pvt. [cite_start]Ltd. [cite: 7]</h4>
+                <ul>
+                    [cite_start]<li>Transitioned manufacturing technology via capacity analysis models, achieving a 37% reduction in carbon emissions. [cite: 11]</li>
+                    [cite_start]<li>Consolidated supplier shipments and utilized route optimization algorithms to cut annual freight costs by 12%. [cite: 12]</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title reveal">Get In Touch</h2>
+        <div class="contact-container reveal">
+            <form class="contact-form" action="#" method="POST">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea rows="5" placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+            <div class="footer-info">
+                [cite_start]<p><i class="fas fa-envelope"></i> Jasmeet775@gmail.com [cite: 3]</p>
+                [cite_start]<p><i class="fas fa-phone"></i> +33 780876419 [cite: 1]</p>
+                [cite_start]<p><i class="fas fa-map-marker-alt"></i> Bordeaux, France [cite: 4]</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Reveal elements on scroll
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Trigger once on load
+        reveal();
+    </script>
+
 </body>
 </html>
